@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Your Tasks - ToDo App{% endblock %}
+
+{% block content %}
+<h3>Your To-Do List</h3>
+
+<!-- Add Task Form -->
+<form method="POST" action="{{ url_for('tasks.add_task') }}" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="title" class="form-control" placeholder="Enter task" required>
+        <button class="btn btn-primary" type="submit">Add Task</button>
+    </div>
+</form>
+
+<!-- Tasks List -->
+<ul class="list-group">
+    {% for task in tasks %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <strong>{{ task.title }}</strong>
+                <span class="badge bg-secondary ms-2">{{ task.status }}</span>
+            </div>
+            <div class="d-flex gap-2">
+                <!-- Toggle Form -->
+                <form method="POST" action="{{ url_for('tasks.toggle_status', task_id=task.id) }}">
+                    <button type="submit" class="btn btn-sm btn-warning">Toggle</button>
+                </form>
+                <!-- Delete Form -->
+                <form method="POST" action="{{ url_for('tasks.delete_task', task_id=task.id) }}" onsubmit="return confirm('Delete this task?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </div>
+        </li>
+    {% else %}
+        <li class="list-group-item">No tasks found. Start by adding one!</li>
+    {% endfor %}
+</ul>
+{% endblock %}
